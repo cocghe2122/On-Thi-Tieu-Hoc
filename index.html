@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://sdk.minepi.com; connect-src 'self' https://socialchain.app https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com;" />
   <title>Ôn Thi Tiểu Học - Kết Nối Tri Thức</title>
-  <script src="https://minepi.com"></script>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg: #FDF6EC;
@@ -120,7 +121,7 @@ function playSnd(t) {
       o.start(now); o.stop(now + 0.09);
     } else if (t === 'nav') {
       o.type = 'triangle'; o.frequency.setValueAtTime(420, now); o.frequency.exponentialRampToValueAtTime(600, now + 0.07);
-      g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      gainVal = 0.15; g.gain.setValueAtTime(gainVal, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
       o.start(now); o.stop(now + 0.08);
     } else {
       [523, 659, 784, 1046].forEach((f, i) => {
@@ -135,17 +136,39 @@ function playSnd(t) {
 }
 function toggleSound() { sndOn = !sndOn; document.getElementById('sndBtn').innerText = sndOn ? '🔊' : '🔇'; if (sndOn) playSnd('click'); }
 
-try {
-  if (window.Pi) {
-    window.Pi.init({ version: "2.0", sandbox: false });
-    window.Pi.authenticate(['username', 'payments'], () => {}).then(a => {
-      if (a && a.user && a.user.username) {
-        document.getElementById('uName').innerText = '@' + a.user.username;
-        document.getElementById('uAva').innerText = a.user.username[0].toUpperCase();
+// ================= XÁC THỰC CHUẨN PI APP STUDIO =================
+let piSession = { sessionToken: null, user: null };
+
+function onIncompletePaymentFound(payment) {
+  console.warn("Incomplete payment:", payment && payment.identifier);
+}
+
+async function initPiAuth() {
+  try {
+    if (!window.Pi) return;
+    await window.Pi.init({ version: "2.0" });
+    const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+    if (auth && auth.accessToken) {
+      const res = await fetch("https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accessToken: auth.accessToken })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        piSession.sessionToken = data.sessionToken;
+        piSession.user = data.user;
+        if (data.user && data.user.username) {
+          document.getElementById('uName').innerText = '@' + data.user.username;
+          document.getElementById('uAva').innerText = data.user.username[0].toUpperCase();
+        }
       }
-    }).catch(() => {});
+    }
+  } catch (e) {
+    console.error("Pi Auth error:", e);
   }
-} catch (e) {}
+}
+initPiAuth();
 
 const KEY = 'kntt_v2';
 let st = JSON.parse(localStorage.getItem(KEY) || 'null') || { grade: 1, sem: 1, sub: 'toan', done: 0, stars: 0, used: {}, vip: {}, exam: null };
@@ -310,9 +333,10 @@ function setG(g) { playSnd('nav'); st.grade = g; renderHome(); }
 function setS(s) { playSnd('nav'); st.sem = s; renderHome(); }
 function setSub(id) { playSnd('nav'); st.sub = id; renderHome(); }
 
-function unlockPi(g) {
+async function unlockPi(g) {
   playSnd('nav');
   if (!window.Pi) { alert('Hãy mở ứng dụng trong Pi Browser để thanh toán 0.2 Pi!'); return; }
+  if (!piSession.sessionToken) await initPiAuth();
   window.Pi.createPayment({ amount: 0.2, memo: `Mở khóa Ôn Thi Tiểu Học Lớp ${g}`, metadata: { grade: g } }, {
     onReadyForServerApproval: () => { st.vip[g] = true; save(); },
     onReadyForServerCompletion: () => { st.vip[g] = true; save(); playSnd('ok'); alert(`Đã mở khóa vô hạn đề Lớp ${g}!`); renderHome(); },
