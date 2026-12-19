@@ -7,1163 +7,418 @@
   <script src="https://minepi.com"></script>
   <style>
     :root {
-      --bg-cream: #FDF6EC;
-      --card-beige: #F8EFE0;
-      --card-border: #E8D7BE;
-      --primary-terracotta: #9E4722;
-      --primary-hover: #7D3618;
-      --accent-gold: #E5A93B;
-      --text-dark: #3B281E;
-      --text-muted: #7A6254;
-      --success-green: #2E7D32;
-      --error-red: #C62828;
-      --pi-purple: #593B8B;
+      --bg: #FDF6EC;
+      --card: #F8EFE0;
+      --border: #E8D7BE;
+      --primary: #9E4722;
+      --dark: #3B281E;
+      --muted: #7A6254;
+      --green: #2E7D32;
+      --red: #C62828;
+      --pi: #593B8B;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-cream);
-      color: var(--text-dark);
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 14px;
-      padding-bottom: 80px;
-    }
-
-    /* Header & Profile */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-beige);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(158, 71, 34, 0.06);
-    }
-
-    .profile-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--primary-terracotta);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .badge-star {
-      color: #B7791F;
-      font-weight: 700;
-    }
-
-    .sound-btn {
-      background: #fff;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    /* Selectors */
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin: 12px 0 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .pill-group {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .pill-btn {
-      flex: 1;
-      min-width: 64px;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1.5px solid var(--card-border);
-      background: #fff;
-      color: var(--text-dark);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-
-    .pill-btn.active {
-      background: var(--primary-terracotta);
-      color: #fff;
-      border-color: var(--primary-terracotta);
-      box-shadow: 0 3px 8px rgba(158, 71, 34, 0.25);
-    }
-
-    /* Subject Grid */
-    .subject-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .subject-card {
-      background: var(--card-beige);
-      border: 1.5px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.12s, border-color 0.12s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .subject-card:active {
-      transform: scale(0.97);
-    }
-
-    .subject-card.selected {
-      border-color: var(--primary-terracotta);
-      background: #F4E3C8;
-    }
-
-    .subject-icon {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
-
-    .subject-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-dark);
-    }
-
-    .subject-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Action Box */
-    .action-box {
-      background: #fff;
-      border: 1.5px solid var(--card-border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-top: 16px;
-      text-align: center;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: var(--primary-terracotta);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(158, 71, 34, 0.28);
-      transition: transform 0.1s;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-pi {
-      background: var(--pi-purple);
-      box-shadow: 0 4px 12px rgba(89, 59, 139, 0.3);
-    }
-
-    .btn-secondary {
-      background: var(--card-beige);
-      color: var(--text-dark);
-      border: 1px solid var(--card-border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Exam Screen */
-    .exam-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--bg-cream);
-      padding: 10px 0;
-      border-bottom: 1px solid var(--card-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .timer-badge {
-      background: #FFF3CD;
-      color: #856404;
-      border: 1px solid #FFEEBA;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .save-status {
-      font-size: 12px;
-      color: var(--success-green);
-      text-align: center;
-      margin: 8px 0;
-      font-weight: 600;
-    }
-
-    .passage-box {
-      background: #FFFDF9;
-      border-left: 4px solid var(--primary-terracotta);
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      font-size: 15px;
-      white-space: pre-line;
-    }
-
-    .question-card {
-      background: var(--card-beige);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .q-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .q-num {
-      font-weight: 800;
-      color: var(--primary-terracotta);
-    }
-
-    .q-point {
-      background: #fff;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .q-text {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #fff;
-      border: 1.5px solid var(--card-border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: all 0.12s;
-      font-size: 15px;
-    }
-
-    .option-item.selected {
-      border-color: var(--primary-terracotta);
-      background: #F9E5D8;
-      font-weight: 700;
-    }
-
-    .option-item.correct {
-      border-color: var(--success-green);
-      background: #E8F5E9;
-      color: var(--success-green);
-      font-weight: 700;
-    }
-
-    .option-item.wrong {
-      border-color: var(--error-red);
-      background: #FFEBEE;
-      color: var(--error-red);
-    }
-
-    .option-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--card-beige);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    .option-item.selected .option-letter {
-      background: var(--primary-terracotta);
-      color: #fff;
-    }
-
-    .text-input, .essay-input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--card-border);
-      font-size: 15px;
-      background: #fff;
-      color: var(--text-dark);
-    }
-
-    .essay-input {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .explanation-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #FFF9E6;
-      border: 1px solid #F3D98B;
-      font-size: 14px;
-    }
-
-    .result-banner {
-      background: #fff;
-      border: 2px solid var(--primary-terracotta);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .score-big {
-      font-size: 32px;
-      font-weight: 900;
-      color: var(--primary-terracotta);
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--dark); line-height: 1.5; }
+    .container { max-width: 600px; margin: 0 auto; padding: 14px 14px 80px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; }
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+    .stats { display: flex; gap: 10px; font-size: 13px; color: var(--muted); }
+    .sound-btn { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; font-size: 18px; cursor: pointer; }
+    .sec-title { font-size: 13px; font-weight: 800; color: var(--muted); margin: 14px 0 8px; text-transform: uppercase; }
+    .pills { display: flex; gap: 8px; }
+    .pill { flex: 1; padding: 10px 6px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; color: var(--dark); font-weight: 700; font-size: 14px; cursor: pointer; text-align: center; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sub-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+    .sub-card.selected { border-color: var(--primary); background: #F4E3C8; }
+    .box { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 16px; margin-top: 16px; text-align: center; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: var(--primary); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .btn-pi { background: var(--pi); }
+    .btn-sub { background: var(--card); color: var(--dark); border: 1px solid var(--border); padding: 9px 12px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .exam-top { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .timer { background: #FFF3CD; color: #856404; padding: 5px 11px; border-radius: 20px; font-weight: 800; font-size: 14px; }
+    .passage { background: #FFFDF9; border-left: 4px solid var(--primary); padding: 12px; border-radius: 10px; margin: 12px 0; font-size: 15px; white-space: pre-line; }
+    .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .opt { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; cursor: pointer; font-size: 15px; }
+    .opt.selected { border-color: var(--primary); background: #F9E5D8; font-weight: 700; }
+    .opt.correct { border-color: var(--green); background: #E8F5E9; color: var(--green); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: #FFEBEE; color: var(--red); }
+    .opt-tag { width: 26px; height: 26px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+    .opt.selected .opt-tag { background: var(--primary); color: #fff; }
+    .inp, .area { width: 100%; padding: 11px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 15px; margin-top: 8px; }
+    .area { min-height: 100px; }
+    .explain { margin-top: 10px; padding: 10px; border-radius: 10px; background: #FFF9E6; border: 1px solid #F3D98B; font-size: 14px; }
+    .res-box { background: #fff; border: 2px solid var(--primary); border-radius: 18px; padding: 16px; text-align: center; margin: 12px 0; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Profile Bar -->
-    <div class="top-bar">
-      <div class="profile-info">
-        <div class="avatar" id="userAvatar">🎓</div>
-        <div>
-          <div style="font-weight: 800; font-size: 15px;" id="userName">Học sinh Chăm Chỉ</div>
-          <div class="stats-row">
-            <span>Đã nộp: <strong id="completedCount">0</strong> đề</span>
-            <span class="badge-star">⭐ <span id="starCount">0</span> sao</span>
-          </div>
+<div class="container">
+  <div class="top-bar">
+    <div class="profile">
+      <div class="avatar" id="uAva">🎓</div>
+      <div>
+        <div style="font-weight:800;font-size:15px" id="uName">Học sinh Chăm Chỉ</div>
+        <div class="stats">
+          <span>Đã nộp: <strong id="cCount">0</strong> đề</span>
+          <span style="color:#B7791F;font-weight:700">⭐ <span id="sCount">0</span> sao</span>
         </div>
       </div>
-      <button class="sound-btn" id="soundToggle" onclick="toggleSound()" title="Bật/Tắt âm thanh">🔊</button>
     </div>
+    <button class="sound-btn" id="sndBtn" onclick="toggleSound()">🔊</button>
+  </div>
 
-    <!-- HOME VIEW -->
-    <div id="homeView">
-      <div class="section-title">1. Chọn Khối Lớp</div>
-      <div class="pill-group" id="gradeSelector"></div>
+  <div id="homeView">
+    <div class="sec-title">1. Chọn Khối Lớp</div>
+    <div class="pills" id="gradeSel"></div>
 
-      <div class="section-title">2. Chọn Học Kỳ</div>
-      <div class="pill-group" id="semesterSelector"></div>
+    <div class="sec-title">2. Chọn Học Kỳ</div>
+    <div class="pills" id="semSel"></div>
 
-      <div class="section-title">3. Chọn Môn Học (Sách Kết nối tri thức)</div>
-      <div class="subject-grid" id="subjectGrid"></div>
+    <div class="sec-title">3. Chọn Môn Học (Sách Kết nối tri thức)</div>
+    <div class="grid" id="subGrid"></div>
 
-      <div class="action-box">
-        <div id="subjectSummary" style="font-weight: 700; margin-bottom: 6px; font-size: 15px;"></div>
-        <div id="freeQuotaInfo" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;"></div>
-        <button class="btn-primary" id="startBtn" onclick="handleStartExam()">✨ Tạo đề mới ngẫu nhiên</button>
-        <button class="btn-secondary hidden" id="resumeBtn" style="width: 100%; margin-top: 10px;" onclick="resumeSavedExam()">
-          📂 Tiếp tục bài đang làm dở
-        </button>
-      </div>
-    </div>
-
-    <!-- EXAM VIEW -->
-    <div id="examView" class="hidden">
-      <div class="exam-header">
-        <button class="btn-secondary" onclick="exitExam()">&lt; Danh sách đề</button>
-        <div style="font-weight: 800; font-size: 14px;" id="examTitleHeader">Toán - Lớp 1</div>
-        <div class="timer-badge" id="timerDisplay">⏱ 40:00</div>
-      </div>
-
-      <div class="save-status" id="saveStatusText">💾 Đã lưu bài. Quay lại sau vẫn còn</div>
-
-      <div id="resultBanner" class="result-banner hidden">
-        <div style="font-size: 14px; font-weight: 700; color: var(--text-muted);">KẾT QUẢ BÀI LÀM</div>
-        <div class="score-big" id="finalScoreText">10 / 10 điểm</div>
-        <div id="starEarnedText" style="font-weight: 700; color: #B7791F; margin-top: 4px;"></div>
-        <button class="btn-primary" style="margin-top: 12px;" onclick="handleStartExam()">🔄 Làm đề mới khác</button>
-      </div>
-
-      <div id="examQuestionsContainer"></div>
-
-      <button class="btn-primary" id="submitExamBtn" onclick="submitExam()">✅ Nộp bài & Chấm điểm</button>
+    <div class="box">
+      <div id="subSum" style="font-weight:800;margin-bottom:4px"></div>
+      <div id="quotaInfo" style="font-size:13px;color:var(--muted);margin-bottom:12px"></div>
+      <button class="btn" id="startBtn" onclick="startExam()">✨ Tạo đề mới ngẫu nhiên</button>
+      <button class="btn-sub hidden" id="resumeBtn" style="width:100%;margin-top:10px" onclick="resumeExam()">📂 Tiếp tục bài đang làm dở</button>
     </div>
   </div>
 
-  <script>
-    // ================= 1. HỆ THỐNG ÂM THANH (WEB AUDIO API) =================
-    let soundEnabled = true;
-    let audioCtx = null;
+  <div id="examView" class="hidden">
+    <div class="exam-top">
+      <button class="btn-sub" onclick="exitExam()">&lt; Danh sách đề</button>
+      <div style="font-weight:800;font-size:14px" id="exTitle"></div>
+      <div class="timer" id="timer">⏱ 40:00</div>
+    </div>
+    <div style="font-size:12px;color:var(--green);text-align:center;margin:8px 0;font-weight:600">💾 Đã lưu bài. Quay lại sau vẫn còn</div>
+    <div id="resBanner" class="res-box hidden">
+      <div style="font-size:13px;font-weight:700;color:var(--muted)">KẾT QUẢ BÀI LÀM</div>
+      <div style="font-size:30px;font-weight:900;color:var(--primary)" id="scoreTxt"></div>
+      <div id="starTxt" style="font-weight:700;color:#B7791F;margin:4px 0 10px"></div>
+      <button class="btn" onclick="startExam()">🔄 Làm đề mới khác</button>
+    </div>
+    <div id="qContainer"></div>
+    <button class="btn" id="subBtn" onclick="submitExam()">✅ Nộp bài & Chấm điểm</button>
+  </div>
+</div>
 
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playSound(type) {
-      if (!soundEnabled) return;
-      try {
-        initAudio();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        const now = audioCtx.currentTime;
-
-        if (type === 'click') {
-          // Tiếng click nhẹ vui tai khi bé chọn đáp án
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
-          osc.start(now);
-          osc.stop(now + 0.09);
-        } else if (type === 'nav') {
-          // Tiếng chuyển tab / bấm nút
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(600, now + 0.07);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
-          osc.start(now);
-          osc.stop(now + 0.08);
-        } else if (type === 'success') {
-          // Giai điệu chúc mừng khi nộp bài
-          const notes = [523.25, 659.25, 783.99, 1046.50];
-          notes.forEach((freq, idx) => {
-            const o = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            o.type = 'triangle';
-            o.connect(g);
-            g.connect(audioCtx.destination);
-            o.frequency.setValueAtTime(freq, now + idx * 0.1);
-            g.gain.setValueAtTime(0.16, now + idx * 0.1);
-            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.25);
-            o.start(now + idx * 0.1);
-            o.stop(now + idx * 0.1 + 0.26);
-          });
-        }
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
-      if (soundEnabled) playSound('click');
-    }
-
-    // ================= 2. KHỞI TẠO PI SDK & LƯU TRỮ =================
-    let piUser = null;
-    try {
-      if (window.Pi) {
-        window.Pi.init({ version: "2.0", sandbox: false });
-        window.Pi.authenticate(['username', 'payments'], function(payment) {}).then(auth => {
-          piUser = auth.user;
-          if (piUser && piUser.username) {
-            document.getElementById('userName').innerText = '@' + piUser.username;
-            document.getElementById('userAvatar').innerText = piUser.username.charAt(0).toUpperCase();
-          }
-        }).catch(() => {});
-      }
-    } catch (e) {}
-
-    const STORAGE_KEY = 'kntt_exam_app_v1';
-    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      grade: 1,
-      semester: 1,
-      subject: 'toan',
-      completedCount: 0,
-      stars: 0,
-      usageByGradeSubject: {}, // key: "g1_toan" -> count
-      unlockedGrades: {},      // key: 1 -> true
-      savedExam: null
-    };
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      document.getElementById('completedCount').innerText = appState.completedCount;
-      document.getElementById('starCount').innerText = appState.stars;
-    }
-
-    // ================= 3. DỮ LIỆU CHƯƠNG TRÌNH KẾT NỐI TRI THỨC =================
-    const SUBJECTS = [
-      { id: 'toan', name: 'Toán', icon: '🧮', desc: 'Đề sinh số ngẫu nhiên vô hạn' },
-      { id: 'tv_doc', name: 'Tiếng Việt Đọc', icon: '📖', desc: 'Đọc hiểu & Luyện từ câu' },
-      { id: 'tv_viet', name: 'Tiếng Việt Viết', icon: '✍️', desc: 'Chính tả & Tập làm văn mẫu' },
-      { id: 'tieng_anh', name: 'Tiếng Anh', icon: '🔤', desc: 'Global Success Lớp 1–5' }
-    ];
-
-    const FREE_LIMIT_PER_SUBJECT = 5;
-
-    function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    // Bộ sinh đề Toán thuật toán vô hạn chuẩn từng lớp & học kỳ
-    function generateMathExam(grade, sem) {
-      const questions = [];
-      for (let i = 1; i <= 8; i++) {
-        let qText = '', ans = '', explain = '', opts = [];
-        if (grade === 1) {
-          const maxN = sem === 1 ? 10 : 99;
-          const a = randInt(1, Math.floor(maxN / 2));
-          const b = randInt(1, Math.floor(maxN / 2));
-          if (i % 2 === 1) {
-            qText = `Tính nhẩm: ${a} + ${b} = ?`;
-            ans = String(a + b);
-            explain = `Ta lấy ${a} cộng thêm ${b} được kết quả bằng ${a + b}.`;
-            opts = shuffle([ans, String(a + b + 1), String(Math.max(0, a + b - 1)), String(a + b + 2)]);
-          } else {
-            const big = Math.max(a, b) + 2;
-            const small = Math.min(a, b);
-            qText = `Kết quả của phép tính ${big} - ${small} là bao nhiêu?`;
-            ans = String(big - small);
-            explain = `Lấy ${big} trừ đi ${small} bằng ${big - small}.`;
-            opts = shuffle([ans, String(big - small + 1), String(Math.max(0, big - small - 1)), String(big + small)]);
-          }
-        } else if (grade === 2) {
-          if (sem === 1) {
-            const a = randInt(15, 58), b = randInt(14, 39);
-            qText = `Đặt tính rồi tính: ${a} + ${b} = ?`;
-            ans = String(a + b);
-            explain = `Cộng hàng đơn vị rồi cộng hàng chục (có nhớ): ${a} + ${b} = ${a + b}.`;
-            opts = shuffle([ans, String(a + b - 10), String(a + b + 10), String(a + b + 1)]);
-          } else {
-            const table = randInt(0, 1) === 0 ? 2 : 5;
-            const k = randInt(2, 9);
-            qText = `Tính: ${table} × ${k} = ?`;
-            ans = String(table * k);
-            explain = `Theo bảng nhân ${table}: ${table} × ${k} = ${table * k}.`;
-            opts = shuffle([ans, String(table * (k + 1)), String(table * (k - 1)), String(table + k)]);
-          }
-        } else if (grade === 3) {
-          if (sem === 1) {
-            const table = randInt(3, 9), k = randInt(3, 9);
-            qText = `Giá trị của biểu thức ${table} × ${k} + 15 là:`;
-            ans = String(table * k + 15);
-            explain = `Thực hiện phép nhân trước: ${table} × ${k} = ${table * k}, sau đó cộng 15 được ${table * k + 15}.`;
-            opts = shuffle([ans, String(table * k), String(table * (k + 15)), String(table * k + 5)]);
-          } else {
-            const w = randInt(4, 12), l = w + randInt(2, 8);
-            qText = `Một hình chữ nhật có chiều dài ${l}cm, chiều rộng ${w}cm. Diện tích hình chữ nhật đó là:`;
-            ans = `${l * w} cm²`;
-            explain = `Diện tích hình chữ nhật = chiều dài × chiều rộng = ${l} × ${w} = ${l * w} (cm²).`;
-            opts = shuffle([ans, `${(l + w) * 2} cm²`, `${l + w} cm²`, `${l * w + 10} cm²`]);
-          }
-        } else if (grade === 4) {
-          if (sem === 1) {
-            const a = randInt(1200, 4500) * 10, b = randInt(1100, 3500) * 10;
-            qText = `Tính tổng: ${a.toLocaleString('vi-VN')} + ${b.toLocaleString('vi-VN')} = ?`;
-            ans = (a + b).toLocaleString('vi-VN');
-            explain = `Cộng lần lượt từ phải sang trái ta được ${(a + b).toLocaleString('vi-VN')}.`;
-            opts = shuffle([ans, (a + b + 1000).toLocaleString('vi-VN'), (a + b - 100).toLocaleString('vi-VN'), (a + b + 100).toLocaleString('vi-VN')]);
-          } else {
-            const n1 = randInt(12, 24), n2 = randInt(16, 30), n3 = (n1 + n2) / 2 % 1 === 0 ? randInt(14, 26) * 2 - (n1 + n2) % 2 : randInt(15, 25);
-            const sum = n1 + n2 + n3;
-            const fixedN3 = sum % 3 === 0 ? n3 : n3 + (3 - (sum % 3));
-            const avg = (n1 + n2 + fixedN3) / 3;
-            qText = `Tìm số trung bình cộng của ba số: ${n1}; ${n2} và ${fixedN3}.`;
-            ans = String(avg);
-            explain = `Trung bình cộng = (${n1} + ${n2} + ${fixedN3}) : 3 = ${n1 + n2 + fixedN3} : 3 = ${avg}.`;
-            opts = shuffle([ans, String(avg + 2), String(avg - 1), String(n1 + n2 + fixedN3)]);
-          }
-        } else {
-          if (sem === 1) {
-            const a = randInt(12, 45) / 10, b = randInt(15, 35) / 10;
-            const res = (a + b).toFixed(1).replace('.', ',');
-            qText = `Tính: ${String(a).replace('.', ',')} + ${String(b).replace('.', ',')} = ?`;
-            ans = res;
-            explain = `Đặt tính thẳng dấu phẩy rồi cộng như số tự nhiên, ta được ${res}.`;
-            opts = shuffle([res, (a + b + 1).toFixed(1).replace('.', ','), (a + b + 0.2).toFixed(1).replace('.', ','), Math.abs(a - b).toFixed(1).replace('.', ',')]);
-          } else {
-            const v = randInt(30, 60), t = randInt(2, 4);
-            qText = `Một ô tô đi với vận tốc ${v} km/giờ trong ${t} giờ. Quãng đường ô tô đi được là:`;
-            ans = `${v * t} km`;
-            explain = `Quãng đường s = v × t = ${v} × ${t} = ${v * t} (km).`;
-            opts = shuffle([ans, `${v + t} km`, `${v * (t + 1)} km`, `${Math.round(v / t)} km`]);
-          }
-        }
-        questions.push({ id: `m_${i}`, type: 'mcq', points: 1, text: qText, options: opts, answer: ans, explanation: explain });
-      }
-
-      // Phần 2: 1 câu tự luận điền đáp số
-      const x = randInt(5, 15), y = randInt(4, 12);
-      questions.push({
-        id: 'm_9',
-        type: 'short',
-        points: 2,
-        text: `Phần 2 (Tự luận điền số): Tìm x biết x + ${x} = ${x + y * 2}. Nhập giá trị của x:`,
-        answer: String(y * 2),
-        explanation: `Muốn tìm số hạng chưa biết, ta lấy tổng trừ đi số hạng đã biết: x = ${x + y * 2} - ${x} = ${y * 2}.`
+<script>
+let sndOn = true, actx = null;
+function playSnd(t) {
+  if (!sndOn) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain(), now = actx.currentTime;
+    o.connect(g); g.connect(actx.destination);
+    if (t === 'click') {
+      o.type = 'sine'; o.frequency.setValueAtTime(550, now); o.frequency.exponentialRampToValueAtTime(820, now + 0.08);
+      g.gain.setValueAtTime(0.2, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+      o.start(now); o.stop(now + 0.09);
+    } else if (t === 'nav') {
+      o.type = 'triangle'; o.frequency.setValueAtTime(420, now); o.frequency.exponentialRampToValueAtTime(600, now + 0.07);
+      g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      o.start(now); o.stop(now + 0.08);
+    } else {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const osc = actx.createOscillator(), gn = actx.createGain();
+        osc.type = 'triangle'; osc.connect(gn); gn.connect(actx.destination);
+        osc.frequency.setValueAtTime(f, now + i * 0.1);
+        gn.gain.setValueAtTime(0.16, now + i * 0.1); gn.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.25);
+        osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.26);
       });
-
-      return { passage: '', questions };
     }
+  } catch (e) {}
+}
+function toggleSound() { sndOn = !sndOn; document.getElementById('sndBtn').innerText = sndOn ? '🔊' : '🔇'; if (sndOn) playSnd('click'); }
 
-    // Ngân hàng Tiếng Việt Đọc
-    function generateTvDocExam(grade, sem) {
-      const passages = {
-        1: {
-          title: 'Đọc đoạn văn sau và trả lời câu hỏi:\n"Sáng sớm, ông mặt trời thức dậy tỏa nắng vàng ấm áp xuống khu vườn. Những giọt sương long lanh đọng trên lá cây như những hạt ngọc nhỏ. Đàn chim sâu ríu rít chuyền cành bắt sâu cho lá."',
-          qs: [
-            { text: 'Ông mặt trời tỏa nắng xuống đâu?', options: ['Xuống khu vườn', 'Xuống dòng sông', 'Xuống mái nhà', 'Xuống con đường'], answer: 'Xuống khu vườn', explanation: 'Câu đầu tiên nêu rõ: "ông mặt trời thức dậy tỏa nắng vàng ấm áp xuống khu vườn".' },
-            { text: 'Những giọt sương trên lá được ví với gì?', options: ['Những hạt ngọc nhỏ', 'Những ngôi sao', 'Những viên kẹo', 'Những bông hoa'], answer: 'Những hạt ngọc nhỏ', explanation: 'Trong bài viết: "đọng trên lá cây như những hạt ngọc nhỏ".' },
-            { text: 'Đàn chim sâu làm gì trên cành cây?', options: ['Ríu rít bắt sâu cho lá', 'Ngủ say sưa', 'Xây tổ mới', 'Tập bay'], answer: 'Ríu rít bắt sâu cho lá', explanation: 'Câu cuối bài: "Đàn chim sâu ríu rít chuyền cành bắt sâu cho lá".' },
-            { text: 'Tiếng nào dưới đây có vần "ươn"?', options: ['vườn', 'sương', 'chim', 'nắng'], answer: 'vườn', explanation: 'Tiếng "vườn" gồm âm đầu v, vần ươn và thanh huyền.' }
-          ]
-        },
-        default: {
-          title: 'Đọc đoạn văn sau (trích chủ điểm Kết nối tri thức):\n"Mùa thu về, bầu trời cao và trong xanh vời vợi. Những làn gió heo may nhè nhẹ thổi qua làm xao động hàng cây bàng trước cổng trường. Dưới sân trường, các bạn học sinh nô nức cắp sách đến lớp trong niềm vui gặp lại thầy cô và bạn bè."',
-          qs: [
-            { text: 'Bầu trời mùa thu trong đoạn văn được tả như thế nào?', options: ['Cao và trong xanh vời vợi', 'Nhiều mây xám xịt', 'Nắng gắt chói chang', 'Đầy sương mù'], answer: 'Cao và trong xanh vời vợi', explanation: 'Ngay câu mở đầu: "Mùa thu về, bầu trời cao và trong xanh vời vợi".' },
-            { text: 'Cơn gió đặc trưng của mùa thu được nhắc đến là gió gì?', options: ['Gió heo may', 'Gió bấc', 'Gió Lào', 'Gió bão'], answer: 'Gió heo may', explanation: 'Trong đoạn văn có cụm từ "Những làn gió heo may nhè nhẹ thổi qua".' },
-            { text: 'Từ nào dưới đây là từ láy?', options: ['nhè nhẹ', 'mùa thu', 'học sinh', 'cổng trường'], answer: 'nhè nhẹ', explanation: '"nhè nhẹ" là từ láy âm đầu nh- và vần -e, giúp tăng sức gợi tả.' },
-            { text: 'Tâm trạng của các bạn học sinh khi đến lớp là gì?', options: ['Nô nức, vui vẻ gặp lại thầy cô, bạn bè', 'Lo lắng, rụt rè', 'Buồn bã vì hết hè', 'Mệt mỏi'], answer: 'Nô nức, vui vẻ gặp lại thầy cô, bạn bè', explanation: 'Câu cuối nêu rõ các bạn "nô nức cắp sách đến lớp trong niềm vui...".' },
-            { text: 'Dấu phẩy trong câu "Mùa thu về, bầu trời cao và trong xanh vời vợi." có tác dụng gì?', options: ['Ngăn cách trạng ngữ chỉ thời gian với chủ ngữ và vị ngữ', 'Kết thúc câu kể', 'Báo hiệu lời nói trực tiếp', 'Ngăn cách các từ cùng giữ chức vụ'], answer: 'Ngăn cách trạng ngữ chỉ thời gian với chủ ngữ và vị ngữ', explanation: '"Mùa thu về" là trạng ngữ chỉ thời gian, được ngăn cách với nòng cốt câu bằng dấu phẩy.' }
-          ]
-        }
-      };
+try {
+  if (window.Pi) {
+    window.Pi.init({ version: "2.0", sandbox: false });
+    window.Pi.authenticate(['username', 'payments'], () => {}).then(a => {
+      if (a && a.user && a.user.username) {
+        document.getElementById('uName').innerText = '@' + a.user.username;
+        document.getElementById('uAva').innerText = a.user.username[0].toUpperCase();
+      }
+    }).catch(() => {});
+  }
+} catch (e) {}
 
-      const data = grade === 1 ? passages[1] : passages.default;
-      const qs = shuffle(data.qs).map((q, idx) => ({
-        id: `tvd_${idx}`,
-        type: 'mcq',
-        points: 2,
-        text: q.text,
-        options: shuffle(q.options),
-        answer: q.answer,
-        explanation: q.explanation
-      }));
+const KEY = 'kntt_v2';
+let st = JSON.parse(localStorage.getItem(KEY) || 'null') || { grade: 1, sem: 1, sub: 'toan', done: 0, stars: 0, used: {}, vip: {}, exam: null };
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(st));
+  document.getElementById('cCount').innerText = st.done;
+  document.getElementById('sCount').innerText = st.stars;
+}
 
-      return { passage: data.title, questions: qs };
+const SUBS = [
+  { id: 'toan', name: 'Toán', icon: '🧮', desc: 'Đề sinh số ngẫu nhiên vô hạn' },
+  { id: 'tv_doc', name: 'Tiếng Việt Đọc', icon: '📖', desc: 'Đọc hiểu & Luyện từ câu' },
+  { id: 'tv_viet', name: 'Tiếng Việt Viết', icon: '✍️', desc: 'Chính tả & Tập làm văn mẫu' },
+  { id: 'anh', name: 'Tiếng Anh', icon: '🔤', desc: 'Global Success Lớp 1–5' }
+];
+const LIMIT = 5;
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const shuf = arr => [...arr].sort(() => Math.random() - 0.5);
+
+function makeMath(g, s) {
+  const qs = [];
+  for (let i = 1; i <= 8; i++) {
+    let q = '', ans = '', exp = '', opts = [];
+    if (g === 1) {
+      const m = s === 1 ? 10 : 90, a = rnd(1, Math.floor(m / 2)), b = rnd(1, Math.floor(m / 2));
+      if (i % 2) { q = `Tính nhẩm: ${a} + ${b} = ?`; ans = `${a + b}`; exp = `${a} + ${b} = ${a + b}.`; opts = shuf([ans, `${a + b + 1}`, `${Math.max(0, a + b - 1)}`, `${a + b + 2}`]); }
+      else { const x = Math.max(a, b) + 2, y = Math.min(a, b); q = `Tính: ${x} - ${y} = ?`; ans = `${x - y}`; exp = `${x} - ${y} = ${x - y}.`; opts = shuf([ans, `${x - y + 1}`, `${Math.max(0, x - y - 1)}`, `${x + y}`]); }
+    } else if (g === 2) {
+      if (s === 1) { const a = rnd(15, 58), b = rnd(14, 39); q = `Đặt tính rồi tính: ${a} + ${b} = ?`; ans = `${a + b}`; exp = `${a} + ${b} = ${a + b}.`; opts = shuf([ans, `${a + b - 10}`, `${a + b + 10}`, `${a + b + 1}`]); }
+      else { const t = rnd(0, 1) ? 2 : 5, k = rnd(2, 9); q = `Tính: ${t} × ${k} = ?`; ans = `${t * k}`; exp = `Bảng nhân ${t}: ${t} × ${k} = ${t * k}.`; opts = shuf([ans, `${t * (k + 1)}`, `${t * (k - 1)}`, `${t + k}`]); }
+    } else if (g === 3) {
+      if (s === 1) { const t = rnd(3, 9), k = rnd(3, 9); q = `Giá trị biểu thức ${t} × ${k} + 15 là:`; ans = `${t * k + 15}`; exp = `${t} × ${k} = ${t * k}, cộng 15 bằng ${t * k + 15}.`; opts = shuf([ans, `${t * k}`, `${t * k + 5}`, `${t + k + 15}`]); }
+      else { const w = rnd(4, 12), l = w + rnd(2, 7); q = `Hình chữ nhật dài ${l}cm, rộng ${w}cm có diện tích là:`; ans = `${l * w} cm²`; exp = `Diện tích = ${l} × ${w} = ${l * w} cm².`; opts = shuf([ans, `${(l + w) * 2} cm²`, `${l + w} cm²`, `${l * w + 10} cm²`]); }
+    } else if (g === 4) {
+      if (s === 1) { const a = rnd(120, 450) * 100, b = rnd(110, 350) * 100; q = `Tính tổng: ${a.toLocaleString('vi-VN')} + ${b.toLocaleString('vi-VN')} = ?`; ans = (a + b).toLocaleString('vi-VN'); exp = `Cộng từ phải sang trái được ${ans}.`; opts = shuf([ans, (a + b + 1000).toLocaleString('vi-VN'), (a + b - 1000).toLocaleString('vi-VN'), (a + b + 100).toLocaleString('vi-VN')]); }
+      else { const a = rnd(12, 24), b = rnd(16, 30), c = a + b, avg = Math.round(c / 2); q = `Trung bình cộng của hai số ${a} và ${avg * 2 - a} là:`; ans = `${avg}`; exp = `(${a} + ${avg * 2 - a}) : 2 = ${avg}.`; opts = shuf([ans, `${avg + 2}`, `${avg - 1}`, `${avg * 2}`]); }
+    } else {
+      if (s === 1) { const a = rnd(12, 45) / 10, b = rnd(15, 35) / 10; ans = (a + b).toFixed(1).replace('.', ','); q = `Tính: ${String(a).replace('.', ',')} + ${String(b).replace('.', ',')} = ?`; exp = `Đặt tính thẳng dấu phẩy được ${ans}.`; opts = shuf([ans, (a + b + 1).toFixed(1).replace('.', ','), (a + b + 0.2).toFixed(1).replace('.', ','), Math.abs(a - b).toFixed(1).replace('.', ',')]); }
+      else { const v = rnd(35, 60), t = rnd(2, 4); q = `Ô tô đi vận tốc ${v} km/giờ trong ${t} giờ được quãng đường:`; ans = `${v * t} km`; exp = `s = v × t = ${v} × ${t} = ${v * t} km.`; opts = shuf([ans, `${v + t} km`, `${v * (t + 1)} km`, `${Math.round(v / t)} km`]); }
     }
+    qs.push({ id: 'm' + i, type: 'mcq', pts: 1, text: q, opts, ans, exp });
+  }
+  const x = rnd(5, 15), y = rnd(4, 12);
+  qs.push({ id: 'm9', type: 'short', pts: 2, text: `Phần 2 (Điền số): Tìm x biết x + ${x} = ${x + y * 2}. Nhập x:`, ans: `${y * 2}`, exp: `x = ${x + y * 2} - ${x} = ${y * 2}.` });
+  return { passage: '', qs };
+}
 
-    // Ngân hàng Tiếng Việt Viết (Chính tả + Tập làm văn có dàn ý & văn mẫu)
-    function generateTvVietExam(grade, sem) {
-      const spellingPool = [
-        { text: 'Chọn từ viết ĐÚNG chính tả:', options: ['xinh xắn', 'sinh xắn', 'xinh sắn', 'sinh sắn'], answer: 'xinh xắn', explanation: '"Xinh xắn" đều viết với âm đầu x.' },
-        { text: 'Điền chữ thích hợp vào chỗ trống: "...i nhớ công ơn thầy cô"', options: ['Ghi', 'Gi', 'Ri', 'Di'], answer: 'Ghi', explanation: 'Quy tắc chính tả: gh đứng trước các nguyên âm e, ê, i nên viết là "Ghi nhớ".' },
-        { text: 'Chọn từ viết đúng chính tả chỉ hoạt động chăm chỉ:', options: ['siêng năng', 'xiêng năng', 'siêng lăng', 'xiêng lăng'], answer: 'siêng năng', explanation: '"Siêng năng" viết đúng với s và n.' },
-        { text: 'Điền từ còn thiếu: "Có công mài sắt, có ngày nên ..."', options: ['kim', 'kiêm', 'kìm', 'chim'], answer: 'kim', explanation: 'Câu tục ngữ đúng là "Có công mài sắt, có ngày nên kim".' }
-      ];
+function makeTvDoc(g) {
+  const p = g === 1
+    ? 'Đọc đoạn văn:\n"Sáng sớm, ông mặt trời thức dậy tỏa nắng vàng ấm áp xuống khu vườn. Những giọt sương long lanh đọng trên lá cây như những hạt ngọc nhỏ. Đàn chim sâu ríu rít chuyền cành bắt sâu cho lá."'
+    : 'Đọc đoạn văn (Kết nối tri thức):\n"Mùa thu về, bầu trời cao và trong xanh vời vợi. Những làn gió heo may nhè nhẹ thổi qua làm xao động hàng cây bàng trước cổng trường. Dưới sân trường, các bạn học sinh nô nức cắp sách đến lớp trong niềm vui gặp lại thầy cô và bạn bè."';
+  const list = g === 1 ? [
+    { text: 'Ông mặt trời tỏa nắng xuống đâu?', opts: ['Xuống khu vườn', 'Xuống dòng sông', 'Xuống mái nhà', 'Xuống con đường'], ans: 'Xuống khu vườn', exp: 'Câu đầu nêu rõ: tỏa nắng xuống khu vườn.' },
+    { text: 'Giọt sương trên lá được ví với gì?', opts: ['Những hạt ngọc nhỏ', 'Những ngôi sao', 'Những viên kẹo', 'Những bông hoa'], ans: 'Những hạt ngọc nhỏ', exp: 'Đọng trên lá cây như những hạt ngọc nhỏ.' },
+    { text: 'Đàn chim sâu làm gì trên cành?', opts: ['Ríu rít bắt sâu cho lá', 'Ngủ say sưa', 'Xây tổ mới', 'Tập bay'], ans: 'Ríu rít bắt sâu cho lá', exp: 'Đàn chim sâu ríu rít chuyền cành bắt sâu cho lá.' },
+    { text: 'Tiếng nào có vần "ươn"?', opts: ['vườn', 'sương', 'chim', 'nắng'], ans: 'vườn', exp: 'Tiếng "vườn" có vần ươn.' }
+  ] : [
+    { text: 'Bầu trời mùa thu được tả như thế nào?', opts: ['Cao và trong xanh vời vợi', 'Nhiều mây xám', 'Nắng gắt', 'Đầy sương mù'], ans: 'Cao và trong xanh vời vợi', exp: 'Bầu trời cao và trong xanh vời vợi.' },
+    { text: 'Cơn gió đặc trưng mùa thu trong bài là gió gì?', opts: ['Gió heo may', 'Gió bấc', 'Gió Lào', 'Gió bão'], ans: 'Gió heo may', exp: 'Những làn gió heo may nhè nhẹ thổi qua.' },
+    { text: 'Từ nào dưới đây là từ láy?', opts: ['nhè nhẹ', 'mùa thu', 'học sinh', 'cổng trường'], ans: 'nhè nhẹ', exp: '"nhè nhẹ" là từ láy âm đầu nh-.' },
+    { text: 'Tâm trạng các bạn học sinh khi đến lớp ra sao?', opts: ['Nô nức, vui vẻ gặp lại thầy cô, bạn bè', 'Lo lắng, rụt rè', 'Buồn bã', 'Mệt mỏi'], ans: 'Nô nức, vui vẻ gặp lại thầy cô, bạn bè', exp: 'Các bạn nô nức cắp sách đến lớp trong niềm vui.' }
+  ];
+  return { passage: p, qs: shuf(list).map((q, i) => ({ id: 'd' + i, type: 'mcq', pts: 2.5, text: q.text, opts: shuf(q.opts), ans: q.ans, exp: q.exp })) };
+}
 
-      const essayPrompts = {
-        1: {
-          prompt: 'Viết 2 – 3 câu kể về một việc tốt em đã làm ở nhà hoặc ở trường.',
-          outline: 'Gợi ý: (1) Em đã làm việc gì, ở đâu? (2) Em làm việc đó như thế nào? (3) Cảm xúc của em sau khi làm xong.',
-          sample: 'Chiều qua, em đã giúp mẹ quét sạch sân nhà. Em cầm chổi quét gọn từng góc sân rồi hốt rác bỏ vào thùng. Thấy sân sạch sẽ và mẹ khen ngoan, em rất vui.'
-        },
-        2: {
-          prompt: 'Viết đoạn văn ngắn (4 – 5 câu) kể về một đồ dùng học tập mà em yêu thích nhất.',
-          outline: 'Dàn ý: (1) Giới thiệu đồ vật đó là gì, do ai tặng/mua. (2) Hình dáng, màu sắc nổi bật. (3) Đồ vật giúp ích gì cho em. (4) Tình cảm và cách em giữ gìn.',
-          sample: 'Đầu năm học mới, mẹ mua tặng em một chiếc hộp bút màu xanh dương rất đẹp. Hộp bút hình chữ nhật, trên nắp có in hình chú phi hành gia ngộ nghĩnh. Bên trong hộp có hai ngăn rộng để em đựng bút chì, tẩy và thước kẻ gọn gàng. Nhờ có chiếc hộp bút, đồ dùng học tập của em không bao giờ bị thất lạc. Em rất yêu quý và luôn giữ gìn hộp bút sạch sẽ.'
-        },
-        3: {
-          prompt: 'Viết đoạn văn (5 – 7 câu) nêu tình cảm, cảm xúc của em đối với một người thân trong gia đình.',
-          outline: 'Dàn ý: (1) Người thân đó là ai? (2) Người ấy thường quan tâm, chăm sóc em như thế nào? (3) Kỷ niệm đáng nhớ giữa hai người. (4) Tình cảm và lời hứa của em.',
-          sample: 'Trong gia đình, người em yêu quý và kính trọng nhất là bà ngoại. Bà năm nay đã ngoài sáu mươi tuổi, mái tóc điểm bạc nhưng nụ cười luôn hiền hậu. Mỗi buổi chiều đi học về, bà lại chuẩn bị cho em những món ăn vặt thơm ngon và lắng nghe em kể chuyện ở trường. Khi em bị ốm, bà thức suốt đêm để chườm khăn ấm cho em. Em rất thương bà và tự hứa sẽ chăm ngoan, học giỏi để bà luôn vui lòng.'
-        },
-        4: {
-          prompt: 'Viết bài văn ngắn tả một loài cây (hoặc loài hoa) mà em yêu thích.',
-          outline: 'Dàn ý: Mở bài (Giới thiệu cây/hoa) → Thân bài (Tả bao quát, tả chi tiết gốc, thân, cành, lá, hoa/quả và lợi ích) → Kết bài (Tình cảm với cây).',
-          sample: 'Trước sân trường em có trồng một cây phượng vĩ rất lớn. Thân cây to bằng vòng tay người lớn ôm, vỏ sần sùi màu nâu sẫm. Tán lá phượng xòe rộng như một chiếc ô xanh khổng lồ che mát cả góc sân. Mỗi độ hè về, những chùm hoa phượng đỏ rực nở bừng lên như thắp lửa, báo hiệu mùa chia tay sắp đến. Cây phượng đã gắn bó với bao kỷ niệm tuổi học trò của chúng em.'
-        },
-        5: {
-          prompt: 'Viết đoạn văn tả cảnh đẹp quê hương em vào một buổi sáng sớm.',
-          outline: 'Dàn ý: (1) Thời gian, không gian buổi sáng. (2) Cảnh vật thiên nhiên (bầu trời, ánh nắng, cây cối, dòng sông). (3) Hoạt động của con người. (4) Cảm xúc tự hào, yêu quê hương.',
-          sample: 'Buổi sáng sớm trên quê hương em thật trong lành và yên bình. Khi ông mặt trời vừa nhô lên sau lũy tre làng, những tia nắng hồng dịu nhẹ lan tỏa khắp cánh đồng lúa xanh mướt. Những giọt sương đêm còn đọng lại trên ngọn cỏ lấp lánh như pha lê. Trên con đường làng, các bác nông dân đã rảo bước ra đồng, còn chúng em vui vẻ cắp sách tới trường. Em luôn yêu và tự hào về vẻ đẹp giản dị của quê hương mình.'
-        }
-      };
+function makeTvViet(g) {
+  const sp = [
+    { text: 'Chọn từ viết ĐÚNG chính tả:', opts: ['xinh xắn', 'sinh xắn', 'xinh sắn', 'sinh sắn'], ans: 'xinh xắn', exp: '"Xinh xắn" viết với âm đầu x.' },
+    { text: 'Điền chữ thích hợp: "...i nhớ công ơn thầy cô"', opts: ['Ghi', 'Gi', 'Ri', 'Di'], ans: 'Ghi', exp: 'Trước e, ê, i viết là gh (Ghi nhớ).' },
+    { text: 'Chọn từ viết đúng chính tả:', opts: ['siêng năng', 'xiêng năng', 'siêng lăng', 'xiêng lăng'], ans: 'siêng năng', exp: '"Siêng năng" viết đúng với s và n.' },
+    { text: 'Điền từ còn thiếu: "Có công mài sắt, có ngày nên ..."', opts: ['kim', 'kiêm', 'kìm', 'chim'], ans: 'kim', exp: 'Tục ngữ: Có công mài sắt, có ngày nên kim.' }
+  ];
+  const essays = {
+    1: { p: 'Viết 2–3 câu kể về một việc tốt em đã làm ở nhà.', o: 'Gợi ý: Em đã làm việc gì? Làm như thế nào? Cảm xúc của em?', s: 'Chiều qua, em đã giúp mẹ quét sạch sân nhà. Em cầm chổi quét gọn từng góc sân rồi hốt rác bỏ vào thùng. Thấy mẹ khen ngoan, em rất vui.' },
+    2: { p: 'Viết 4–5 câu kể về đồ dùng học tập em yêu thích.', o: 'Gợi ý: Giới thiệu đồ vật, màu sắc, công dụng và cách giữ gìn.', s: 'Đầu năm học, mẹ tặng em một chiếc hộp bút màu xanh dương rất đẹp. Hộp có hình phi hành gia ngộ nghĩnh và hai ngăn rộng đựng bút, thước gọn gàng. Em rất yêu quý và luôn giữ gìn hộp bút sạch sẽ.' },
+    3: { p: 'Viết đoạn văn (5–7 câu) nêu tình cảm với một người thân.', o: 'Gợi ý: Người thân là ai? Quan tâm em thế nào? Tình cảm của em.', s: 'Người em yêu quý nhất là bà ngoại. Bà có mái tóc điểm bạc và nụ cười hiền hậu. Mỗi chiều đi học về, bà lại chuẩn bị quà bánh và nghe em kể chuyện. Em rất thương bà và hứa sẽ chăm ngoan học giỏi.' },
+    4: { p: 'Viết đoạn văn tả một loài cây hoặc loài hoa em thích.', o: 'Gợi ý: Tả bao quát, chi tiết thân, lá, hoa và tình cảm với cây.', s: 'Trước sân trường em có cây phượng vĩ lớn. Thân cây to, vỏ sần sùi, tán lá xòe rộng che mát cả góc sân. Mùa hè đến, hoa phượng nở đỏ rực như thắp lửa, gắn liền với bao kỷ niệm học trò của chúng em.' },
+    5: { p: 'Viết đoạn văn tả cảnh đẹp quê hương vào buổi sáng sớm.', o: 'Gợi ý: Bầu trời, ánh nắng, cây cối, hoạt động con người buổi sáng.', s: 'Buổi sáng sớm trên quê hương em thật trong lành. Mặt trời nhô lên sau lũy tre, tỏa nắng dịu nhẹ xuống cánh đồng lúa xanh mướt. Những giọt sương long lanh trên ngọn cỏ, còn chúng em vui vẻ cắp sách tới trường.' }
+  };
+  const qs = shuf(sp).map((q, i) => ({ id: 'v' + i, type: 'mcq', pts: 1.5, text: q.text, opts: shuf(q.opts), ans: q.ans, exp: q.exp }));
+  const es = essays[g] || essays[3];
+  qs.push({ id: 'v_es', type: 'essay', pts: 4, text: 'Phần 2. Tập làm văn (4 điểm): ' + es.p, outline: es.o, sample: es.s });
+  return { passage: '', qs };
+}
 
-      const qs = shuffle(spellingPool).map((q, idx) => ({
-        id: `tvv_${idx}`,
-        type: 'mcq',
-        points: 1.5,
-        text: q.text,
-        options: shuffle(q.options),
-        answer: q.answer,
-        explanation: q.explanation
-      }));
+function makeEng(g) {
+  const b = {
+    1: [
+      { text: 'What color is the sun?', opts: ['Yellow', 'Blue', 'Black', 'Purple'], ans: 'Yellow', exp: 'Yellow nghĩa là màu vàng.' },
+      { text: 'Choose the word for "Quyển sách":', opts: ['Book', 'Pen', 'Bag', 'Desk'], ans: 'Book', exp: 'Book là quyển sách.' },
+      { text: 'How do you say "Xin chào"?', opts: ['Hello', 'Goodbye', 'Thank you', 'Sorry'], ans: 'Hello', exp: 'Hello dùng để chào hỏi.' },
+      { text: 'Complete: C _ T (Con mèo)', opts: ['A', 'O', 'U', 'I'], ans: 'A', exp: 'CAT là con mèo.' }
+    ],
+    2: [
+      { text: 'It is a _____. (Cái thước kẻ)', opts: ['ruler', 'pencil', 'eraser', 'board'], ans: 'ruler', exp: 'Ruler là cái thước kẻ.' },
+      { text: 'The ball is _____ the table. (Ở trên bàn)', opts: ['on', 'in', 'under', 'at'], ans: 'on', exp: 'On nghĩa là ở bên trên.' },
+      { text: 'My mother is a _____. (Giáo viên)', opts: ['teacher', 'doctor', 'farmer', 'driver'], ans: 'teacher', exp: 'Teacher là giáo viên.' },
+      { text: 'I _____ seven years old.', opts: ['am', 'is', 'are', 'be'], ans: 'am', exp: 'I đi với động từ to-be "am".' }
+    ],
+    3: [
+      { text: 'What is your name? - "_____ name is Minh."', opts: ['My', 'Your', 'His', 'Her'], ans: 'My', exp: 'My name là tên của tôi.' },
+      { text: 'There _____ two pens on the desk.', opts: ['are', 'is', 'am', 'be'], ans: 'are', exp: 'Two pens số nhiều dùng "There are".' },
+      { text: 'How old are you? - "I am eight _____ old."', opts: ['years', 'year', 'age', 'olds'], ans: 'years', exp: 'Cấu trúc: eight years old.' },
+      { text: 'Stand _____, please! (Mời đứng lên!)', opts: ['up', 'down', 'in', 'on'], ans: 'up', exp: 'Stand up: đứng lên.' }
+    ],
+    4: [
+      { text: 'Where are you from? - "I am from _____."', opts: ['Vietnam', 'Vietnamese', 'English', 'American'], ans: 'Vietnam', exp: 'Sau from là tên nước Vietnam.' },
+      { text: 'Can you swim? - "Yes, I _____."', opts: ['can', "can't", 'do', 'am'], ans: 'can', exp: 'Trả lời khẳng định: Yes, I can.' },
+      { text: 'Yesterday, I _____ at the zoo.', opts: ['was', 'were', 'am', 'is'], ans: 'was', exp: 'Quá khứ đơn của I là was.' },
+      { text: 'I get up _____ 6 o\'clock.', opts: ['at', 'on', 'in', 'to'], ans: 'at', exp: 'Trước giờ cụ thể dùng "at".' }
+    ],
+    5: [
+      { text: 'I am going to _____ Ha Long Bay.', opts: ['visit', 'visiting', 'visited', 'visits'], ans: 'visit', exp: 'Be going to + V nguyên thể (visit).' },
+      { text: 'She has a toothache. She _____ eat sweets.', opts: ["shouldn't", 'should', 'must', 'can'], ans: "shouldn't", exp: 'Đau răng thì không nên (shouldn\'t) ăn kẹo.' },
+      { text: 'Ha Noi is _____ than my hometown.', opts: ['larger', 'large', 'largest', 'more large'], ans: 'larger', exp: 'So sánh hơn của large là larger.' },
+      { text: 'How _____ do you go to the library? - Twice a week.', opts: ['often', 'many', 'much', 'long'], ans: 'often', exp: 'How often hỏi mức độ thường xuyên.' }
+    ]
+  };
+  return { passage: '', qs: shuf(b[g] || b[3]).map((q, i) => ({ id: 'e' + i, type: 'mcq', pts: 2.5, text: q.text, opts: shuf(q.opts), ans: q.ans, exp: q.exp })) };
+}
 
-      const essay = essayPrompts[grade] || essayPrompts[3];
-      qs.push({
-        id: 'tvv_essay',
-        type: 'essay',
-        points: 4,
-        text: `Phần 2. Tập làm văn (4 điểm): ${essay.prompt}`,
-        outline: essay.outline,
-        sample: essay.sample
+function renderHome() {
+  save();
+  document.getElementById('gradeSel').innerHTML = [1, 2, 3, 4, 5].map(g =>
+    `<button class="pill ${st.grade === g ? 'active' : ''}" onclick="setG(${g})">Lớp ${g}${st.vip[g] ? '👑' : ''}</button>`
+  ).join('');
+
+  document.getElementById('semSel').innerHTML = [1, 2].map(s =>
+    `<button class="pill ${st.sem === s ? 'active' : ''}" onclick="setS(${s})">Học kỳ ${s}</button>`
+  ).join('');
+
+  document.getElementById('subGrid').innerHTML = SUBS.map(s => {
+    const u = st.used[`g${st.grade}_${s.id}`] || 0;
+    const vip = st.vip[st.grade];
+    return `<div class="sub-card ${st.sub === s.id ? 'selected' : ''}" onclick="setSub('${s.id}')">
+      <div><div style="font-size:26px">${s.icon}</div><div style="font-weight:800;font-size:15px">${s.name}</div><div style="font-size:12px;color:var(--muted)">${s.desc}</div></div>
+      <div style="margin-top:8px;font-size:11px;font-weight:700;color:var(--primary)">${vip ? 'Vô hạn đề (VIP)' : `Miễn phí: ${Math.min(u, LIMIT)}/${LIMIT} đề`}</div>
+    </div>`;
+  }).join('');
+
+  const cur = SUBS.find(x => x.id === st.sub);
+  const u = st.used[`g${st.grade}_${st.sub}`] || 0;
+  const vip = st.vip[st.grade];
+  document.getElementById('subSum').innerText = `${cur.icon} ${cur.name} — Lớp ${st.grade} (Học kỳ ${st.sem})`;
+  const btn = document.getElementById('startBtn');
+  if (vip || u < LIMIT) {
+    document.getElementById('quotaInfo').innerText = vip ? `Đã mở khóa vô hạn đề Lớp ${st.grade}` : `Còn ${LIMIT - u} lượt tạo đề miễn phí cho môn này.`;
+    btn.innerText = '✨ Tạo đề mới ngẫu nhiên';
+    btn.classList.remove('btn-pi');
+  } else {
+    document.getElementById('quotaInfo').innerText = `Đã hết 5 đề miễn phí môn ${cur.name} Lớp ${st.grade}.`;
+    btn.innerText = `🔓 Mở khóa vô hạn đề Lớp ${st.grade} (0.2 Pi)`;
+    btn.classList.add('btn-pi');
+  }
+
+  const rBtn = document.getElementById('resumeBtn');
+  if (st.exam && !st.exam.done) { rBtn.classList.remove('hidden'); rBtn.innerText = `📂 Tiếp tục: ${st.exam.title}`; }
+  else rBtn.classList.add('hidden');
+}
+
+function setG(g) { playSnd('nav'); st.grade = g; renderHome(); }
+function setS(s) { playSnd('nav'); st.sem = s; renderHome(); }
+function setSub(id) { playSnd('nav'); st.sub = id; renderHome(); }
+
+function unlockPi(g) {
+  playSnd('nav');
+  if (!window.Pi) { alert('Hãy mở ứng dụng trong Pi Browser để thanh toán 0.2 Pi!'); return; }
+  window.Pi.createPayment({ amount: 0.2, memo: `Mở khóa Ôn Thi Tiểu Học Lớp ${g}`, metadata: { grade: g } }, {
+    onReadyForServerApproval: () => { st.vip[g] = true; save(); },
+    onReadyForServerCompletion: () => { st.vip[g] = true; save(); playSnd('ok'); alert(`Đã mở khóa vô hạn đề Lớp ${g}!`); renderHome(); },
+    onCancel: () => {},
+    onError: () => { alert('Giao dịch chưa hoàn tất. Thử lại trên Pi Browser.'); }
+  });
+}
+
+let tmr = null;
+function startExam() {
+  const k = `g${st.grade}_${st.sub}`, u = st.used[k] || 0;
+  if (!st.vip[st.grade] && u >= LIMIT) { unlockPi(st.grade); return; }
+  playSnd('nav');
+  st.used[k] = u + 1;
+  const gen = st.sub === 'toan' ? makeMath(st.grade, st.sem) : st.sub === 'tv_doc' ? makeTvDoc(st.grade) : st.sub === 'tv_viet' ? makeTvViet(st.grade) : makeEng(st.grade);
+  const cur = SUBS.find(x => x.id === st.sub);
+  st.exam = { title: `${cur.name} - Lớp ${st.grade} (HK${st.sem})`, passage: gen.passage, qs: gen.qs, ans: {}, left: 2400, done: false };
+  save(); openExam();
+}
+function resumeExam() { playSnd('nav'); if (st.exam) openExam(); }
+
+function openExam() {
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('examView').classList.remove('hidden');
+  document.getElementById('exTitle').innerText = st.exam.title;
+  document.getElementById('resBanner').classList.toggle('hidden', !st.exam.done);
+  document.getElementById('subBtn').classList.toggle('hidden', st.exam.done);
+  renderQs();
+  clearInterval(tmr);
+  updTimer();
+  if (!st.exam.done) {
+    tmr = setInterval(() => {
+      if (!st.exam || st.exam.done) return clearInterval(tmr);
+      st.exam.left--; save(); updTimer();
+      if (st.exam.left <= 0) { clearInterval(tmr); submitExam(true); }
+    }, 1000);
+  }
+  window.scrollTo(0, 0);
+}
+
+function updTimer() {
+  const s = Math.max(0, st.exam.left);
+  document.getElementById('timer').innerText = `⏱ ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function renderQs() {
+  const ex = st.exam, abc = ['A', 'B', 'C', 'D'];
+  let h = ex.passage ? `<div class="passage">${ex.passage}</div>` : '';
+  ex.qs.forEach((q, i) => {
+    const ua = ex.ans[q.id] || '';
+    h += `<div class="q-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="color:var(--primary)">Câu ${i + 1}</strong><span style="font-size:12px;color:var(--muted)">${q.pts} điểm</span></div><div style="font-weight:600;margin-bottom:8px">${q.text}</div>`;
+    if (q.type === 'mcq') {
+      q.opts.forEach((o, oi) => {
+        let c = 'opt';
+        if (!ex.done && ua === o) c += ' selected';
+        if (ex.done) { if (o === q.ans) c += ' correct'; else if (ua === o) c += ' wrong'; }
+        h += `<div class="${c}" onclick="pick('${q.id}',${oi})"><div class="opt-tag">${abc[oi]}</div><div>${o}</div></div>`;
       });
-
-      return { passage: '', questions: qs };
+    } else if (q.type === 'short') {
+      h += `<input class="inp" placeholder="Nhập đáp án..." value="${ua}" ${ex.done ? 'disabled' : ''} oninput="inpAns('${q.id}',this.value)">`;
+    } else {
+      h += `<div style="font-size:13px;color:var(--muted);background:#fff;padding:8px;border-radius:8px">💡 ${q.outline}</div><textarea class="area" placeholder="Bé viết bài vào đây..." ${ex.done ? 'disabled' : ''} oninput="inpAns('${q.id}',this.value)">${ua}</textarea>`;
     }
-
-    // Ngân hàng Tiếng Anh (Global Success Lớp 1 - 5)
-    function generateEnglishExam(grade, sem) {
-      const banks = {
-        1: [
-          { text: 'What color is the sun? (Mặt trời có màu gì?)', options: ['Yellow', 'Blue', 'Black', 'Purple'], answer: 'Yellow', explanation: 'Yellow nghĩa là màu vàng.' },
-          { text: 'Choose the correct word for "Quyển sách":', options: ['Book', 'Pen', 'Bag', 'Desk'], answer: 'Book', explanation: 'Book là quyển sách.' },
-          { text: 'How do you say "Xin chào" in English?', options: ['Hello', 'Goodbye', 'Thank you', 'Sorry'], answer: 'Hello', explanation: 'Hello / Hi dùng để chào hỏi.' },
-          { text: 'Complete the word: C _ T (Con mèo)', options: ['A', 'O', 'U', 'I'], answer: 'A', explanation: 'CAT nghĩa là con mèo.' },
-          { text: 'Count: One, two, three, ...', options: ['Four', 'Six', 'Ten', 'One'], answer: 'Four', explanation: 'Thứ tự đếm: 1 (one), 2 (two), 3 (three), 4 (four).' }
-        ],
-        2: [
-          { text: 'What is this? - "It is a _____." (Cái thước kẻ)', options: ['ruler', 'pencil', 'eraser', 'board'], answer: 'ruler', explanation: 'Ruler là cái thước kẻ.' },
-          { text: 'Where is the ball? - "It is _____ the table." (Ở trên bàn)', options: ['on', 'in', 'under', 'at'], answer: 'on', explanation: 'Giới từ "on" có nghĩa là ở bên trên bề mặt.' },
-          { text: 'My mother is a _____. (Giáo viên)', options: ['teacher', 'doctor', 'farmer', 'driver'], answer: 'teacher', explanation: 'Teacher nghĩa là giáo viên.' },
-          { text: 'I _____ seven years old.', options: ['am', 'is', 'are', 'be'], answer: 'am', explanation: 'Chủ ngữ "I" luôn đi với động từ to-be là "am".' },
-          { text: 'Which animal can fly? (Con vật nào biết bay?)', options: ['Bird', 'Dog', 'Fish', 'Cat'], answer: 'Bird', explanation: 'Bird (con chim) có thể bay.' }
-        ],
-        3: [
-          { text: 'A: "What is your name?" - B: "_____ name is Minh."', options: ['My', 'Your', 'His', 'Her'], answer: 'My', explanation: 'Hỏi tên bạn (your name) thì trả lời tên tôi (My name).' },
-          { text: 'A: "How old are you?" - B: "I am eight _____ old."', options: ['years', 'year', 'age', 'olds'], answer: 'years', explanation: 'Cấu trúc nói tuổi: I am + số tuổi + years old.' },
-          { text: 'There _____ two pens on the desk.', options: ['are', 'is', 'am', 'be'], answer: 'are', explanation: '"Two pens" là danh từ số nhiều nên dùng "There are".' },
-          { text: 'What color are your shoes? - "_____ are white."', options: ['They', 'It', 'He', 'She'], answer: 'They', explanation: '"Shoes" (đôi giày) là số nhiều nên dùng đại từ "They".' },
-          { text: 'Stand _____, please! (Mời đứng lên!)', options: ['up', 'down', 'in', 'on'], answer: 'up', explanation: 'Stand up: đứng lên; Sit down: ngồi xuống.' }
-        ],
-        4: [
-          { text: 'Where are you from? - "I am from _____."', options: ['Vietnam', 'Vietnamese', 'English', 'American'], answer: 'Vietnam', explanation: 'Sau "from" là tên đất nước (Vietnam).' },
-          { text: 'What day is it today? - "It is _____." (Thứ Hai)', options: ['Monday', 'Sunday', 'Friday', 'Tuesday'], answer: 'Monday', explanation: 'Monday là Thứ Hai.' },
-          { text: 'Can you swim? - "Yes, I _____."', options: ['can', "can't", 'do', 'am'], answer: 'can', explanation: 'Câu hỏi bắt đầu bằng "Can you..." thì trả lời "Yes, I can." hoặc "No, I can\'t."' },
-          { text: 'Yesterday, I _____ at the zoo with my family.', options: ['was', 'were', 'am', 'is'], answer: 'was', explanation: '"Yesterday" là quá khứ đơn, chủ ngữ "I" đi với "was".' },
-          { text: 'What time do you get up? - "I get up _____ 6 o\'clock."', options: ['at', 'on', 'in', 'to'], answer: 'at', explanation: 'Trước giờ cụ thể luôn dùng giới từ "at".' }
-        ],
-        5: [
-          { text: 'What are you going to do this summer? - "I am going to _____ Ha Long Bay."', options: ['visit', 'visiting', 'visited', 'visits'], answer: 'visit', explanation: 'Cấu trúc tương lai gần: be going to + động từ nguyên thể (visit).' },
-          { text: 'Mai has a toothache. She _____ eat too many sweets.', options: ["shouldn't", 'should', 'must', 'can'], answer: "shouldn't", explanation: 'Bị đau răng thì không nên (shouldn\'t) ăn quá nhiều đồ ngọt.' },
-          { text: 'Which city is _____, Ha Noi or Ho Chi Minh City?', options: ['larger', 'large', 'largest', 'more large'], answer: 'larger', explanation: 'So sánh hơn của tính từ ngắn "large" là "larger".' },
-          { text: 'How _____ do you go to the library? - "Twice a week."', options: ['often', 'many', 'much', 'long'], answer: 'often', explanation: '"How often" dùng để hỏi mức độ thường xuyên (Twice a week = 2 lần/tuần).' },
-          { text: 'Don\'t play with the knife! You may _____ yourself.', options: ['cut', 'burn', 'fall', 'break'], answer: 'cut', explanation: 'Play with the knife (nghịch dao) có thể làm đứt tay (cut yourself).' }
-        ]
-      };
-
-      const pool = banks[grade] || banks[3];
-      const qs = shuffle(pool).map((q, idx) => ({
-        id: `en_${idx}`,
-        type: 'mcq',
-        points: 2,
-        text: q.text,
-        options: shuffle(q.options),
-        answer: q.answer,
-        explanation: q.explanation
-      }));
-
-      return { passage: '', questions: qs };
-    }
-
-    // ================= 4. ĐIỀU KHIỂN GIAO DIỆN CHÍNH =================
-    function renderHome() {
-      saveState();
-
-      // Render Grades
-      const gradeDiv = document.getElementById('gradeSelector');
-      gradeDiv.innerHTML = [1, 2, 3, 4, 5].map(g => `
-        <button class="pill-btn ${appState.grade === g ? 'active' : ''}" onclick="selectGrade(${g})">
-          Lớp ${g} ${appState.unlockedGrades[g] ? '👑' : ''}
-        </button>
-      `).join('');
-
-      // Render Semesters
-      const semDiv = document.getElementById('semesterSelector');
-      semDiv.innerHTML = [1, 2].map(s => `
-        <button class="pill-btn ${appState.semester === s ? 'active' : ''}" onclick="selectSemester(${s})">
-          Học kỳ ${s}
-        </button>
-      `).join('');
-
-      // Render Subjects
-      const subGrid = document.getElementById('subjectGrid');
-      subGrid.innerHTML = SUBJECTS.map(sub => {
-        const key = `g${appState.grade}_${sub.id}`;
-        const used = appState.usageByGradeSubject[key] || 0;
-        const isUnlocked = appState.unlockedGrades[appState.grade];
-        const statusText = isUnlocked ? 'Vô hạn đề (VIP)' : `Miễn phí: ${Math.min(used, FREE_LIMIT_PER_SUBJECT)}/${FREE_LIMIT_PER_SUBJECT} đề`;
-        return `
-          <div class="subject-card ${appState.subject === sub.id ? 'selected' : ''}" onclick="selectSubject('${sub.id}')">
-            <div>
-              <div class="subject-icon">${sub.icon}</div>
-              <div class="subject-name">${sub.name}</div>
-              <div class="subject-meta">${sub.desc}</div>
-            </div>
-            <div style="margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--primary-terracotta);">
-              ${statusText}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // Update Action Box
-      const currentSub = SUBJECTS.find(s => s.id === appState.subject);
-      const key = `g${appState.grade}_${appState.subject}`;
-      const used = appState.usageByGradeSubject[key] || 0;
-      const isUnlocked = appState.unlockedGrades[appState.grade];
-
-      document.getElementById('subjectSummary').innerText = `${currentSub.icon} ${currentSub.name} — Lớp ${appState.grade} (Học kỳ ${appState.semester})`;
-
-      const startBtn = document.getElementById('startBtn');
-      if (isUnlocked || used < FREE_LIMIT_PER_SUBJECT) {
-        const left = FREE_LIMIT_PER_SUBJECT - used;
-        document.getElementById('freeQuotaInfo').innerText = isUnlocked
-          ? 'Đã mở khóa toàn bộ đề không giới hạn cho Lớp ' + appState.grade
-          : `Bạn còn ${left} lượt tạo đề miễn phí cho môn này.`;
-        startBtn.innerText = '✨ Tạo đề mới ngẫu nhiên';
-        startBtn.classList.remove('btn-pi');
-      } else {
-        document.getElementById('freeQuotaInfo').innerText = `Bạn đã dùng hết 5 đề miễn phí môn ${currentSub.name} Lớp ${appState.grade}.`;
-        startBtn.innerText = `🔓 Mở khóa vô hạn đề Lớp ${appState.grade} (0.2 Pi)`;
-        startBtn.classList.add('btn-pi');
-      }
-
-      // Resume button
-      const resumeBtn = document.getElementById('resumeBtn');
-      if (appState.savedExam && !appState.savedExam.submitted) {
-        resumeBtn.classList.remove('hidden');
-        resumeBtn.innerText = `📂 Tiếp tục bài đang làm (${appState.savedExam.title})`;
-      } else {
-        resumeBtn.classList.add('hidden');
+    if (ex.done) {
+      if (q.type === 'essay') h += `<div class="explain"><strong>🌟 Bài văn mẫu tham khảo:</strong><br><em>"${q.sample}"</em></div>`;
+      else {
+        const ok = ua.trim().toLowerCase() === q.ans.trim().toLowerCase();
+        h += `<div class="explain"><strong>${ok ? '✅ Chính xác!' : '❌ Chưa đúng (Đáp án: ' + q.ans + ')'}</strong><br>${q.exp}</div>`;
       }
     }
+    h += `</div>`;
+  });
+  document.getElementById('qContainer').innerHTML = h;
+}
 
-    function selectGrade(g) {
-      playSound('nav');
-      appState.grade = g;
-      renderHome();
-    }
+function pick(qid, oi) {
+  if (st.exam.done) return;
+  playSnd('click');
+  const q = st.exam.qs.find(x => x.id === qid);
+  if (q) { st.exam.ans[qid] = q.opts[oi]; save(); renderQs(); }
+}
+function inpAns(qid, v) { if (!st.exam.done) { st.exam.ans[qid] = v; save(); } }
 
-    function selectSemester(s) {
-      playSound('nav');
-      appState.semester = s;
-      renderHome();
-    }
+function submitExam(auto) {
+  if (!auto && !confirm('Bé muốn nộp bài và xem điểm ngay chứ?')) return;
+  clearInterval(tmr); playSnd('ok');
+  const ex = st.exam; ex.done = true;
+  let sc = 0, mx = 0;
+  ex.qs.forEach(q => {
+    mx += q.pts;
+    const ua = (ex.ans[q.id] || '').trim().toLowerCase();
+    if (q.type === 'essay') { if (ua.length >= 15) sc += q.pts; }
+    else if (ua === q.ans.trim().toLowerCase()) sc += q.pts;
+  });
+  const stars = sc >= 8 ? 3 : sc >= 5 ? 2 : 1;
+  st.done++; st.stars += stars; save();
+  document.getElementById('scoreTxt').innerText = `${sc} / ${mx} điểm`;
+  document.getElementById('starTxt').innerText = `🎉 Bé nhận được +${stars} sao thưởng!`;
+  document.getElementById('resBanner').classList.remove('hidden');
+  document.getElementById('subBtn').classList.add('hidden');
+  renderQs(); window.scrollTo(0, 0);
+}
 
-    function selectSubject(subId) {
-      playSound('nav');
-      appState.subject = subId;
-      renderHome();
-    }
+function exitExam() { playSnd('nav'); clearInterval(tmr); document.getElementById('examView').classList.add('hidden'); document.getElementById('homeView').classList.remove('hidden'); renderHome(); }
 
-    // ================= 5. THANH TOÁN PI PAYMENT (0.2 PI) =================
-    function unlockGradeWithPi(grade) {
-      playSound('nav');
-      if (!window.Pi) {
-        alert('Vui lòng mở ứng dụng trong trình duyệt Pi Browser để thực hiện thanh toán Pi!');
-        return;
-      }
-
-      window.Pi.createPayment({
-        amount: 0.2,
-        memo: `Mở khóa vô hạn đề Ôn Thi Tiểu Học - Lớp ${grade}`,
-        metadata: { grade: grade, app: 'on-thi-tieu-hoc-kntt' }
-      }, {
-        onReadyForServerApproval: function(paymentId) {
-          // Mở khóa ngay trên phiên làm việc khi giao dịch khởi tạo hợp lệ
-          appState.unlockedGrades[grade] = true;
-          saveState();
-        },
-        onReadyForServerCompletion: function(paymentId, txid) {
-          appState.unlockedGrades[grade] = true;
-          saveState();
-          playSound('success');
-          alert(`Chúc mừng! Đã mở khóa thành công kho đề không giới hạn cho Lớp ${grade}.`);
-          renderHome();
-        },
-        onCancel: function(paymentId) {},
-        onError: function(error, payment) {
-          alert('Giao dịch chưa hoàn tất. Vui lòng thử lại trên Pi Browser.');
-        }
-      })let generated;
-      if (appState.subject === 'toan') generated = generateMathExam(appState.grade, appState.semester);
-      else if (appState.subject === 'tv_doc') generated = generateTvDocExam(appState.grade, appState.semester);
-      else if (appState.subject === 'tv_viet') generated = generateTvVietExam(appState.grade, appState.semester);
-      else generated = generateEnglishExam(appState.grade, appState.semester);
-
-      const currentSub = SUBJECTS.find(s => s.id === appState.subject);
-      appState.savedExam = {
-        title: `${currentSub.name} - Lớp ${appState.grade} (HK${appState.semester})`,
-        passage: generated.passage,
-        questions: generated.questions,
-        userAnswers: {},
-        timeLeft: 40 * 60, // 40 phút
-        submitted: false
-      };
-
-      saveState();
-      openExamScreen();
-    }
-
-    function resumeSavedExam() {
-      playSound('nav');
-      if (appState.savedExam) {
-        openExamScreen();
-      }
-    }
-
-    function openExamScreen() {
-      document.getElementById('homeView').classList.add('hidden');
-      document.getElementById('examView').classList.remove('hidden');
-      document.getElementById('examTitleHeader').innerText = appState.savedExam.title;
-
-      const resultBanner = document.getElementById('resultBanner');
-      const submitBtn = document.getElementById('submitExamBtn');
-      if (appState.savedExam.submitted) {
-        resultBanner.classList.remove('hidden');
-        submitBtn.classList.add('hidden');
-      } else {
-        resultBanner.classList.add('hidden');
-        submitBtn.classList.remove('hidden');
-      }
-
-      renderQuestions();
-      startTimer();
-      window.scrollTo(0, 0);
-    }
-
-    function renderQuestions() {
-      const exam = appState.savedExam;
-      const container = document.getElementById('examQuestionsContainer');
-      const letters = ['A', 'B', 'C', 'D'];
-
-      let html = '';
-      if (exam.passage) {
-        html += `<div class="passage-box">${exam.passage}</div>`;
-      }
-
-      exam.questions.forEach((q, idx) => {
-        const userAns = exam.userAnswers[q.id] || '';
-        html += `<div class="question-card">
-          <div class="q-header">
-            <span class="q-num">Câu ${idx + 1}</span>
-            <span class="q-point">${q.points} điểm</span>
-          </div>
-          <div class="q-text">${q.text}</div>`;
-
-        if (q.type === 'mcq') {
-          q.options.forEach((opt, oIdx) => {
-            let cls = 'option-item';
-            if (!exam.submitted) {
-              if (userAns === opt) cls += ' selected';
-            } else {
-              if (opt === q.answer) cls += ' correct';
-              else if (userAns === opt && opt !== q.answer) cls += ' wrong';
-            }
-            const safeOpt = opt.replace(/'/g, "\\'");
-            html += `
-              <div class="${cls}" onclick="chooseOption('${q.id}', '${safeOpt}')">
-                <div class="option-letter">${letters[oIdx]}</div>
-                <div>${opt}</div>
-              </div>`;
-          });
-        } else if (q.type === 'short') {
-          html += `
-            <input type="text" class="text-input" placeholder="Nhập đáp án của bé..."
-              value="${userAns}" ${exam.submitted ? 'disabled' : ''}
-              oninput="inputAnswer('${q.id}', this.value)" />`;
-        } else if (q.type === 'essay') {
-          html += `
-            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px; background: #fff; padding: 8px 10px; border-radius: 8px;">
-              💡 ${q.outline}
-            </div>
-            <textarea class="essay-input" placeholder="Bé hãy viết bài làm của mình vào đây..."
-              ${exam.submitted ? 'disabled' : ''}
-              oninput="inputAnswer('${q.id}', this.value)">${userAns}</textarea>`;
-        }
-
-        if (exam.submitted) {
-          if (q.type === 'essay') {
-            html += `
-              <div class="explanation-box">
-                <strong>🌟 Bài văn mẫu tham khảo để bé đối chiếu:</strong><br/>
-                <div style="margin-top: 4px; font-style: italic;">"${q.sample}"</div>
-              </div>`;
-          } else {
-            const isRight = userAns.trim().toLowerCase() === q.answer.trim().toLowerCase();
-            html += `
-              <div class="explanation-box">
-                <strong>${isRight ? '✅ Chính xác!' : '❌ Chưa đúng (Đáp án: ' + q.answer + ')'}</strong><br/>
-                <span>${q.explanation}</span>
-              </div>`;
-          }
-        }
-
-        html += `</div>`;
-      });
-
-      container.innerHTML = html;
-    }
-
-    function chooseOption(qId, optVal) {
-      if (appState.savedExam.submitted) return;
-      playSound('click'); // Phát âm thanh xác nhận bé đã bấm chọn đáp án
-      appState.savedExam.userAnswers[qId] = optVal;
-      saveState();
-      renderQuestions();
-    }
-
-    function inputAnswer(qId, val) {
-      if (appState.savedExam.submitted) return;
-      appState.savedExam.userAnswers[qId] = val;
-      saveState();
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      updateTimerUI();
-      if (appState.savedExam.submitted) return;
-
-      timerInterval = setInterval(() => {
-        if (!appState.savedExam || appState.savedExam.submitted) {
-          clearInterval(timerInterval);
-          return;
-        }
-        appState.savedExam.timeLeft--;
-        saveState();
-        updateTimerUI();
-
-        if (appState.savedExam.timeLeft <= 0) {
-          clearInterval(timerInterval);
-          submitExam(true);
-        }
-      }, 1000);
-    }
-
-    function updateTimerUI() {
-      const sec = Math.max(0, appState.savedExam.timeLeft);
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').innerText = `⏱ ${m}:${s}`;
-    }
-
-    function submitExam(auto = false) {
-      if (!auto && !confirm('Bé đã kiểm tra kỹ bài làm và muốn nộp bài chưa?')) return;
-
-      clearInterval(timerInterval);
-      playSound('success');
-
-      const exam = appState.savedExam;
-      exam.submitted = true;
-
-      let totalScore = 0;
-      let maxScore = 0;
-
-      exam.questions.forEach(q => {
-        maxScore += q.points;
-        const userAns = (exam.userAnswers[q.id] || '').trim().toLowerCase();
-        if (q.type === 'essay') {
-          // Tính điểm khuyến khích nếu bé có viết bài đối chiếu
-          if (userAns.length >= 15) totalScore += q.points;
-        } else {
-          if (userAns === q.answer.trim().toLowerCase()) {
-            totalScore += q.points;
-          }
-        }
-      });
-
-      const earnedStars = totalScore >= 8 ? 3 : (totalScore >= 5 ? 2 : 1);
-      appState.completedCount += 1;
-      appState.stars += earnedStars;
-      saveState();
-
-      document.getElementById('finalScoreText').innerText = `${totalScore} / ${maxScore} điểm`;
-      document.getElementById('starEarnedText').innerText = `🎉 Bé nhận được +${earnedStars} sao thưởng!`;
-      document.getElementById('resultBanner').classList.remove('hidden');
-      document.getElementById('submitExamBtn').classList.add('hidden');
-
-      renderQuestions();
-      window.scrollTo(0, 0);
-    }
-
-    function exitExam() {
-      playSound('nav');
-      clearInterval(timerInterval);
-      document.getElementById('examView').classList.add('hidden');
-      document.getElementById('homeView').classList.remove('hidden');
-      renderHome();
-    }
-
-    // Khởi chạy ban đầu
-    renderHome();
-  </script>
+renderHome();
+</script>
 </body>
 </html>
